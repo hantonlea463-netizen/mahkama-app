@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#08192b">
+<title>تحميل تطبيق حجز مواعيد المكتب</title>
+<meta name="description" content="تحميل تطبيق حجز مواعيد المكتب للأندرويد — نتيجة فحص 0 من 66، بصمة الملف، وخطوات التثبيت.">
+<link rel="icon" href="icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="icon-512.png">
+<style>
+:root{
+  --page:#08192b;--card:#0f2740;--card2:#132f4c;--ink:#f2f6fa;--ink2:#a9bccd;--ink3:#6f8798;
+  --line:rgba(255,255,255,.09);--gold:#c9a227;--gold2:#e3bf55;--goldsoft:rgba(201,162,39,.14);
+  --ok:#37c08b;--radius:22px;--shadow:0 16px 34px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--page);color:var(--ink);
+  font-family:system-ui,-apple-system,'Segoe UI',Tahoma,'Noto Naskh Arabic',sans-serif;
+  font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%}
+body{
+  background:
+    radial-gradient(700px 420px at 85% -8%, #16375a 0%, rgba(22,55,90,0) 62%),
+    radial-gradient(600px 380px at 5% 8%, #123049 0%, rgba(18,48,73,0) 60%),
+    var(--page);
+  min-height:100vh;
+}
+.wrap{max-width:600px;margin:0 auto;padding:28px 18px 40px}
+.hero{text-align:center;padding-top:8px}
+.logo{width:96px;height:96px;border-radius:24px;box-shadow:0 14px 30px rgba(0,0,0,.45);display:block;margin:0 auto}
+h1{font-size:25px;line-height:1.4;margin:16px 0 6px;font-weight:700}
+.tag{color:var(--ink2);font-size:14.5px;margin:0}
+.cta{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin:24px 0 10px;padding:18px 22px;border-radius:20px;
+  background:linear-gradient(160deg,var(--gold2),var(--gold));color:#1a1405;
+  font-size:19px;font-weight:700;text-decoration:none;
+  box-shadow:0 14px 30px rgba(201,162,39,.28);
+}
+.cta:active{transform:translateY(1px)}
+.meta{text-align:center;color:var(--ink3);font-size:13px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:16px;box-shadow:var(--shadow)}
+.card h2{font-size:15.5px;margin:0 0 12px;font-weight:700}
+.scan{display:flex;align-items:center;gap:16px}
+.ring{
+  width:78px;height:78px;border-radius:50%;flex:0 0 auto;position:relative;
+  border:5px solid var(--ok);display:flex;align-items:center;justify-content:center;
+  background:rgba(55,192,139,.08)
+}
+.ring b{font-size:24px;color:var(--ok);line-height:1}
+.ring span{position:absolute;bottom:9px;font-size:11px;color:var(--ink2)}
+.scan p{margin:0;font-size:14.5px;color:var(--ink)}
+.scan p small{display:block;color:var(--ink2);font-size:13px;margin-top:4px}
+.link{color:var(--gold2);text-decoration:none;font-size:14px;font-weight:700;display:inline-block;margin-top:12px}
+.hash{display:flex;align-items:center;gap:10px;margin-top:10px}
+.hash code{
+  flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  direction:ltr;text-align:left;font-size:12px;line-height:1.6;color:var(--gold2);
+  background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;word-break:break-all;
+}
+.copy{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:14px;
+  padding:12px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;flex:0 0 auto}
+.note{background:var(--goldsoft);border:1px solid rgba(227,191,85,.4);border-radius:18px;padding:16px;margin-top:16px}
+.note p{margin:0;font-size:14px;color:#f6e6b8}
+.note b{color:var(--gold2)}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{position:relative;padding:0 44px 0 0;margin-bottom:14px;font-size:14.5px;color:var(--ink)}
+ol.steps li:last-child{margin-bottom:0}
+ol.steps li::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;right:0;top:2px;width:30px;height:30px;border-radius:50%;
+  background:var(--goldsoft);border:1px solid rgba(227,191,85,.45);color:var(--gold2);
+  display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700
+}
+ol.steps li b{color:var(--gold2);font-weight:700}
+.foot{text-align:center;color:var(--ink3);font-size:12.5px;margin-top:22px;line-height:2}
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#132f4c;color:var(--ink);border:1px solid var(--line);border-radius:14px;
+  padding:12px 20px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (min-width:620px){ h1{font-size:30px} .cta{font-size:20px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <img class="logo" src="icon-512.png" alt="شعار التطبيق" width="96" height="96">
+    <h1>تطبيق حجز مواعيد المكتب</h1>
+    <p class="tag">احجز ميعادك وتابع ترتيبك في الطابور من موبايلك</p>
+  </header>
+
+  <a class="cta" href="https://drive.usercontent.google.com/download?id=1J_9BFonaC1BTKqjT969n-ldiAIt8UnzQ&amp;export=download&amp;confirm=t" rel="noopener">
+    نزّل التطبيق
+  </a>
+  <p class="meta">أندرويد · الإصدار 3.0 · حجم الملف 170 كيلوبايت</p>
+
+  <section class="card">
+    <h2>نتيجة فحص الملف</h2>
+    <div class="scan">
+      <div class="ring"><b>0</b><span>من 66</span></div>
+      <p>
+        66 محرك حماية فحصوا الملف ومفيش ولا واحد سجّل أي تهديد.
+        <small>الفحص اتعمل على نفس الملف اللي هتنزّله من هنا بالظبط.</small>
+      </p>
+    </div>
+    <a class="link" href="https://www.virustotal.com/gui/file/193885efbbda65dd42f9b449d835b20624f215a863d25a3547ffcdc351e2e502" rel="noopener">شوف تقرير الفحص الكامل على VirusTotal ←</a>
+  </section>
+
+  <section class="card">
+    <h2>بصمة الملف (SHA-256)</h2>
+    <div class="hash">
+      <code id="h">193885efbbda65dd42f9b449d835b20624f215a863d25a3547ffcdc351e2e502</code>
+      <button class="copy" id="c" type="button">انسخ</button>
+    </div>
+    <p class="meta" style="text-align:right;margin-top:10px">لو حبيت تتأكد إن الملف سليم، بصمة الملف اللي هتنزّله لازم تكون مطابقة للبصمة اللي فوق.</p>
+  </section>
+
+  <div class="note">
+    <p><b>لو ظهر تحذير إن الملف مش من جوجل بلاي:</b> ده طبيعي جدًا، لأن التطبيق مش متاح على المتجر. دوس «التنزيل على أي حال» وكمّل التثبيت عادي.</p>
+  </div>
+
+  <section class="card">
+    <h2>خطوات التثبيت</h2>
+    <ol class="steps">
+      <li>افتح الصفحة دي من موبايل أندرويد ودوس <b>«نزّل التطبيق»</b>.</li>
+      <li>لو ظهر تحذير إن الملف مش من جوجل بلاي، دوس <b>«التنزيل على أي حال»</b>.</li>
+      <li>افتح الملف اللي اتنزّل من الإشعار أو من مجلد <b>Downloads</b>.</li>
+      <li>لو ظهر «التثبيت من مصادر غير معروفة»، دوس <b>«الإعدادات»</b> وسمح للمتصفح أو مدير الملفات بالتثبيت، وبعدها ارجع ودوس <b>«تثبيت»</b>.</li>
+      <li>افتح التطبيق، اختار الخدمة واليوم والميعاد، واكتب اسمك ورقم موبايلك.</li>
+      <li>دوس <b>«تأكيد الحجز»</b>، وتقدر تتابع ترتيبك في الطابور من تاب <b>«حجزي»</b> في أي وقت.</li>
+    </ol>
+  </section>
+
+  <p class="foot">
+    الملف موقّع رقميًا · شهادة التوقيع: Android Debug (مفتاح تطوير)<br>
+    تاريخ الفحص: 15 ديسمبر 2026 · المصدر: VirusTotal
+  </p>
+
+</div>
+
+<div class="toast" id="t">اتنسخت البصمة</div>
+<script>
+  var btn = document.getElementById('c');
+  btn.addEventListener('click', function () {
+    var text = document.getElementById('h').textContent.trim();
+    var done = function () {
+      var t = document.getElementById('t');
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+</script>
+</body>
+</html>
